@@ -1,6 +1,10 @@
 name: Basic Workflow
 
-on: push
+on: 
+  push:
+    branches:
+      - main
+  workflow_dispatch:
 
 jobs:
   echo-hello:
@@ -9,13 +13,13 @@ jobs:
       - name: Echo Hello Step 1
         run: echo "Hello, World!"
       - name: Echo Greetings Step 2
-        run: echo "Greetings, World!!!"
+        run: echo "Greetings!!!"
   echo-goodbye:
     runs-on: ubuntu-latest
     steps:
       - name: Failed Step
-        run: 
-          echo "It wil be success!!"
+        run: |
+          echo "It will be Success!"
           exit 0
-      - name: Echo Goodbye Steps
+      - name: Echo Goodbye
         run: echo "Goodbye, World!"
